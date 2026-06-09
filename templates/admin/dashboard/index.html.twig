@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mini CRM Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>{{ pageTitle }}</h1>
+    <p class="lead">
+        Simple Symfony CRM/admin demo for managing clients and feedback records.
+    </p>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h2 class="h5">Demo goals</h2>
+            <ul>
+                <li>Client management</li>
+                <li>Feedback tracking</li>
+                <li>Admin authentication</li>
+                <li>Validation and secure database access</li>
+                <li>Basic automated tests</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
