@@ -16,28 +16,29 @@ class ClientRepository extends ServiceEntityRepository
         parent::__construct($registry, Client::class);
     }
 
-    //    /**
-    //     * @return Client[] Returns an array of Client objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return Client[]
+     */
+    public function searchByTerm(?string $term): array
+    {
+        $queryBuilder = $this->createQueryBuilder('c')
+            ->orderBy('c.createdAt', 'DESC');
 
-    //    public function findOneBySomeField($value): ?Client
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        $term = trim((string) $term);
+
+        if ($term !== '') {
+            $queryBuilder
+                ->andWhere(
+                    'LOWER(c.name) LIKE :term 
+                    OR LOWER(c.email) LIKE :term 
+                    OR LOWER(c.companyName) LIKE :term
+                    OR LOWER(c.status) LIKE :term'
+                )
+                ->setParameter('term', '%' . mb_strtolower($term) . '%');
+        }
+
+        return $queryBuilder
+            ->getQuery()
+            ->getResult();
+    }
 }

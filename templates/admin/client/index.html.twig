@@ -5,6 +5,25 @@
 {% block body %}
     <h1>Client index</h1>
 
+    <form method="get" action="{{ path('app_admin_client_index') }}" class="mb-3">
+        <div class="input-group">
+            <input
+                type="text"
+                name="q"
+                value="{{ search }}"
+                class="form-control"
+                placeholder="Search by name, email, company or status"
+            >
+            <button class="btn btn-primary" type="submit">Search</button>
+            <a href="{{ path('app_admin_client_index') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+
+    <p>
+        Search term: "{{ search }}" |
+        Result count: {{ clients|length }}
+    </p>
+
     <table class="table">
         <thead>
             <tr>
