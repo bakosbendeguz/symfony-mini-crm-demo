@@ -1,7 +1,8 @@
 <?php
- 
+
 namespace App\Tests\Controller;
 
+use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class AdminSecurityTest extends WebTestCase
@@ -23,5 +24,21 @@ final class AdminSecurityTest extends WebTestCase
         $client->request('GET', '/admin/clients');
 
         self::assertResponseRedirects('/login');
+    }
+
+    public function testAdminUserCanAccessAdminClients(): void
+    {
+        $client = static::createClient();
+
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        $adminUser = $userRepository->findOneBy(['email' => 'admin@example.com']);
+
+        self::assertNotNull($adminUser);
+
+        $client->loginUser($adminUser);
+        $client->request('GET', '/admin/clients');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Client index');
     }
 }
