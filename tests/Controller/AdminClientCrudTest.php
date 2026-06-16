@@ -2,7 +2,10 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Client;
+use App\Repository\ClientRepository;
 use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class AdminClientCrudTest extends WebTestCase
@@ -39,5 +42,57 @@ final class AdminClientCrudTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Functional Test Client');
         self::assertSelectorTextContains('body', $email);
+    }
+
+    public function testAdminUserCanEditClient(): void
+    {
+        $client = static::createClient();
+
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        $adminUser = $userRepository->findOneBy(['email' => 'admin@example.com']);
+
+        self::assertNotNull($adminUser);
+
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+
+        $clientEntity = new Client();
+        $clientEntity->setName('Client Before Edit');
+        $clientEntity->setEmail('before-edit-' . uniqid() . '@example.com');
+        $clientEntity->setCompanyName('Original Company');
+        $clientEntity->setStatus('new');
+
+        $entityManager->persist($clientEntity);
+        $entityManager->flush();
+
+        $clientId = $clientEntity->getId();
+
+        $client->loginUser($adminUser);
+        $client->request('GET', '/admin/clients/' . $clientId . '/edit');
+
+        self::assertResponseIsSuccessful('/admin/clients');
+        self::assertSelectorTextContains('h1', 'Edit');
+
+        $updatedEmail = 'after.edit' . uniqid() . '@example.com';
+
+        $crawler = $client->submitForm('Update', [
+            'client[name]' => 'Client After Edit',
+            'client[email]' => $updatedEmail,
+            'client[companyName]' => 'Updated Company',
+            'client[status]' => 'active',
+        ]);
+
+        $client->followRedirect();
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Client After Edit');
+
+        $updatedClient = static::getContainer()
+            ->get(ClientRepository::class)
+            ->find($clientId);
+
+        self::assertNotNull($updatedClient);
+        self::assertSame('Client After Edit', $updatedClient->getName());
+        self::assertSame('active', $updatedClient->getStatus());
+        self::assertNotNull($updatedClient->getUpdatedAt());
     }
 }
