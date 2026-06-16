@@ -16,14 +16,22 @@ final class AdminUserFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        $user = new User();
-        $user->setEmail('admin@example.com');
-        $user->setRoles(['ROLE_ADMIN']);
-        $user->setPassword(
-            $this->passwordHasher->hashPassword($user, 'admin123')
+        $AdminUser = new User();
+        $AdminUser->setEmail('admin@example.com');
+        $AdminUser->setRoles(['ROLE_ADMIN']);
+        $AdminUser->setPassword(
+            $this->passwordHasher->hashPassword($AdminUser, 'admin123')
         );
 
-        $manager->persist($user);
+        $regularUser = new User();
+        $regularUser->setEmail('user@example.com');
+        $regularUser->setRoles(['ROLE_USER']);
+        $regularUser->setPassword(
+            $this->passwordHasher->hashPassword($regularUser, 'user123')
+        );
+
+        $manager->persist($AdminUser);
+        $manager->persist($regularUser);
         $manager->flush();
     }
 }

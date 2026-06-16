@@ -1,11 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Client{% endblock %}
+{% block title %}Create new client{% endblock %}
 
 {% block body %}
-    <h1>Create new Client</h1>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <div>
+                    <h1 class="h2 mb-1">Create new client</h1>
 
-    {{ include('admin/client/_form.html.twig') }}
+                    <p class="text-body-secondary mb-0">
+                        Add a new client to the CRM.
+                    </p>
+                </div>
 
-    <a href="{{ path('app_admin_client_index') }}">back to list</a>
+                <a
+                    href="{{ path('app_admin_client_index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Back to clients
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    {{ include('admin/client/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

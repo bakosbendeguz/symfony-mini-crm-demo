@@ -19,6 +19,49 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% if app.user %}
+            <nav class="bg-white border-bottom shadow-sm">
+                <div class="app-shell d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+                    <a
+                        href="{{ path('app_admin_dashboard') }}"
+                        class="text-decoration-none text-dark fw-semibold fs-5"
+                    >
+                        Mini CRM Admin
+                    </a>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a
+                            href="{{ path('app_admin_dashboard') }}"
+                            class="btn btn-sm btn-outline-secondary"
+                        >
+                            Dashboard
+                        </a>
+
+                        <a
+                            href="{{ path('app_admin_client_index') }}"
+                            class="btn btn-sm btn-outline-secondary"
+                        >
+                            Clients
+                        </a>
+
+                        <span class="text-body-secondary small mx-2">
+                            {{ app.user.userIdentifier }}
+                        </span>
+
+                        <a
+                            href="{{ logout_path() }}"
+                            class="btn btn-sm btn-outline-danger"
+                        >
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        {% endif %}
+
+        <main class="app-shell py-4">
+            {% block body %}{% endblock %}
+        </main>
+
     </body>
 </html>

@@ -39,6 +39,23 @@ final class AdminSecurityTest extends WebTestCase
         $client->request('GET', '/admin/clients');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Client index');
+        self::assertSelectorTextContains('h1', 'Clients');
+    }
+
+    public function testNonAdminUserCannotACcessAdminClients(): void
+    {
+        $client = static::createClient();
+
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        $regularUser = $userRepository->findOneBy([
+            'email' => 'user@example.com',
+        ]);
+
+        self::assertNotNull($regularUser);
+
+        $client->loginUser($regularUser);
+        $client->request('GET', '/admin/clients');
+
+        self::assertResponseStatusCodeSame(403);
     }
 }
