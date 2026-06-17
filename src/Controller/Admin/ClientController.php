@@ -77,10 +77,14 @@ final class ClientController extends AbstractController
     #[Route('/{id}', name: 'app_admin_client_delete', methods: ['POST'])]
     public function delete(Request $request, Client $client, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $client->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($client);
-            $entityManager->flush();
+        $token = $request->getPayload()->getString('_token');
+
+        if (!$this->isCsrfTokenValid('delete' . $client->getId(), $token)) {
+            throw $this->createAccessDeniedException('Invalid CSRF token');
         }
+
+        $entityManager->remove($client);
+        $entityManager->flush();
 
         return $this->redirectToRoute('app_admin_client_index', [], Response::HTTP_SEE_OTHER);
     }

@@ -95,4 +95,59 @@ final class AdminClientCrudTest extends WebTestCase
         self::assertSame('active', $updatedClient->getStatus());
         self::assertNotNull($updatedClient->getUpdatedAt());
     }
+
+    public function testAdminUserCanDeleteClient(): void
+    {
+        $client = static::createClient();
+
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        $adminUser = $userRepository->findOneBy([
+            'email' => 'admin@example.com',
+        ]);
+
+        self::assertNotNull($adminUser);
+
+        $entityManager = static::getContainer()->get(
+            EntityManagerInterface::class
+        );
+
+        $suffix = uniqid();
+
+        $clientEntity = new Client();
+        $clientEntity->setName('Client To Delete ' . $suffix);
+        $clientEntity->setEmail('delete-' . $suffix . '@example.com');
+        $clientEntity->setCompanyName('Delete Company');
+        $clientEntity->setStatus('archived');
+
+        $entityManager->persist($clientEntity);
+        $entityManager->flush();
+
+        $clientId = $clientEntity->getId();
+        $clientEmail = $clientEntity->getEmail();
+
+        $client->loginUser($adminUser);
+
+        $client->request(
+            'GET',
+            '/admin/clients/' . $clientId . '/edit'
+        );
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('button.btn-outline-danger', 'Delete client');
+
+        $client->submitForm('Delete client');
+
+        self::assertResponseRedirects('/admin/clients');
+
+        $client->followRedirect();
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextNotContains('body', $clientEmail);
+
+        $deletedClient = static::getContainer()
+            ->get(ClientRepository::class)
+            ->find($clientId);
+
+        self::assertNull($deletedClient);
+    }
 }
