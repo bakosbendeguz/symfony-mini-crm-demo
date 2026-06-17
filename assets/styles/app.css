@@ -25,6 +25,28 @@ body {
     max-width: 420px;
 }
 
+.admin-card {
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-2px);
+}
+
+.feedback-message {
+    min-width: 240px;
+    max-width: 420px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.feedback-detail-message {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 576px) {
     .app-shell {
         width: min(100% - 1rem, 1100px);

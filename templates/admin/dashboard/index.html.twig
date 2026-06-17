@@ -3,23 +3,65 @@
 {% block title %}Mini CRM Admin{% endblock %}
 
 {% block body %}
-<div class="container mt-5">
-    <h1>{{ pageTitle }}</h1>
-    <p class="lead">
-        Simple Symfony CRM/admin demo for managing clients and feedback records.
-    </p>
+    <div class="mb-4">
+        <h1 class="h2 mb-1">{{ pageTitle }}</h1>
 
-    <div class="card mt-4">
-        <div class="card-body">
+        <p class="text-body-secondary mb-0">
+            Simple Symfony CRM/admin demo for managing clients and feedback records.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm h-100 admin-card">
+                <div class="card-body p-4">
+                    <h2 class="h5">Clients</h2>
+
+                    <p class="text-body-secondary">
+                        Create, search, edit and manage client records.
+                    </p>
+
+                    <a
+                        href="{{ path('app_admin_client_index') }}"
+                        class="btn btn-primary"
+                    >
+                        Manage clients
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm h-100 admin-card">
+                <div class="card-body p-4">
+                    <h2 class="h5">Feedbacks</h2>
+
+                    <p class="text-body-secondary">
+                        View and manage client ratings and feedback messages.
+                    </p>
+
+                    <a
+                        href="{{ path('app_admin_feedback_index') }}"
+                        class="btn btn-primary"
+                    >
+                        Manage feedbacks
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
             <h2 class="h5">Demo goals</h2>
-            <ul>
+
+            <ul class="mb-0">
                 <li>Client management</li>
                 <li>Feedback tracking</li>
                 <li>Admin authentication</li>
                 <li>Validation and secure database access</li>
-                <li>Basic automated tests</li>
+                <li>Automated functional tests</li>
             </ul>
         </div>
     </div>
-</div>
 {% endblock %}

@@ -1,127 +1,88 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Client details{% endblock %}
-
+{% block title %}Client details
+{% endblock %}
 {% block body %}
-    <div class="row justify-content-center">
-        <div class="col-12 col-lg-8">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-                <div>
-                    <h1 class="h2 mb-1">Client details</h1>
-
-                    <p class="text-body-secondary mb-0">
-                        View the client's information and current status.
-                    </p>
-                </div>
-
-                <a
-                    href="{{ path('app_admin_client_index') }}"
-                    class="btn btn-outline-secondary"
-                >
-                    Back to clients
-                </a>
-            </div>
-
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
-                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-3 mb-4">
-                        <div>
-                            <h2 class="h4 mb-1">{{ client.name }}</h2>
-
-                            {% set statusClasses = {
-                                'new': 'text-bg-secondary',
-                                'contacted': 'text-bg-warning',
-                                'active': 'text-bg-success',
-                                'archived': 'text-bg-dark'
-                            } %}
-
-                            <span class="badge {{ statusClasses[client.status]|default('text-bg-secondary') }}">
-                                {{ client.status|capitalize }}
-                            </span>
-                        </div>
-
-                        <a
-                            href="{{ path('app_admin_client_edit', {'id': client.id}) }}"
-                            class="btn btn-primary"
-                        >
-                            Edit client
-                        </a>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-borderless align-middle mb-0">
-                            <tbody>
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">ID</th>
-                                    <td class="py-3 text-end">{{ client.id }}</td>
-                                </tr>
-
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">Name</th>
-                                    <td class="py-3 text-end">{{ client.name }}</td>
-                                </tr>
-
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">Email</th>
-                                    <td class="py-3 text-end">
-                                        <a href="mailto:{{ client.email }}">
-                                            {{ client.email }}
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">Company</th>
-                                    <td class="py-3 text-end">
-                                        {{ client.companyName ?: '—' }}
-                                    </td>
-                                </tr>
-
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">Status</th>
-                                    <td class="py-3 text-end">
-                                        <span class="badge {{ statusClasses[client.status]|default('text-bg-secondary') }}">
-                                            {{ client.status|capitalize }}
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <tr class="border-bottom">
-                                    <th class="py-3 text-body-secondary">Created</th>
-                                    <td class="py-3 text-end">
-                                        {{ client.createdAt
-                                            ? client.createdAt|date('Y-m-d H:i:s')
-                                            : '—'
-                                        }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <th class="py-3 text-body-secondary">Last updated</th>
-                                    <td class="py-3 text-end">
-                                        {{ client.updatedAt
-                                            ? client.updatedAt|date('Y-m-d H:i:s')
-                                            : 'Not updated yet'
-                                        }}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="border-top pt-4 mt-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-                        <div>
-                            <h2 class="h6 mb-1">Danger zone</h2>
-
-                            <p class="text-body-secondary small mb-0">
-                                Deleting a client cannot be undone.
-                            </p>
-                        </div>
-
-                        {{ include('admin/client/_delete_form.html.twig') }}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+	{% set statusClasses = { 'new': 'text-bg-secondary', 'contacted': 'text-bg-warning', 'active': 'text-bg-success', 'archived': 'text-bg-dark' } %}
+	<div class="row justify-content-center">
+		<div class="col-12 col-lg-8">
+			<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+				<div>
+					<h1 class="h2 mb-1">Client details</h1>
+					<p class="text-body-secondary mb-0">
+						Review the client information and current status.
+					</p>
+				</div>
+				<a href="{{ path('app_admin_client_index') }}" class="btn btn-outline-secondary">
+					Back to clients
+				</a>
+			</div>
+			<div class="card border-0 shadow-sm">
+				<div class="card-body p-4">
+					<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-3 mb-4">
+						<div>
+							<h2 class="h4 mb-1">
+								{{ client.name }}
+							</h2>
+							<div class="text-body-secondary">
+								{{ client.email }}
+							</div>
+						</div>
+						<span class="badge {{ statusClasses[client.status]|default('text-bg-secondary') }}">
+							{{ client.status|capitalize }}
+						</span>
+					</div>
+					<dl class="row mb-0">
+						<dt class="col-sm-4 text-body-secondary">
+							Company
+						</dt>
+						<dd class="col-sm-8">
+							{{ client.companyName ?: '—' }}
+						</dd>
+						<dt class="col-sm-4 text-body-secondary">
+							Email
+						</dt>
+						<dd class="col-sm-8">
+							<a href="mailto:{{ client.email }}">
+								{{ client.email }}
+							</a>
+						</dd>
+						<dt class="col-sm-4 text-body-secondary">
+							Status
+						</dt>
+						<dd class="col-sm-8">
+							<span class="badge {{ statusClasses[client.status]|default('text-bg-secondary') }}">
+								{{ client.status|capitalize }}
+							</span>
+						</dd>
+						<dt class="col-sm-4 text-body-secondary">
+							Created
+						</dt>
+						<dd class="col-sm-8">
+							{{ client.createdAt ? client.createdAt|date('Y-m-d H:i:s') : '—' }}
+						</dd>
+						<dt class="col-sm-4 text-body-secondary">
+							Last updated
+						</dt>
+						<dd class="col-sm-8">
+							{{ client.updatedAt ? client.updatedAt|date('Y-m-d H:i:s') : 'Not updated yet' }}
+						</dd>
+					</dl>
+					<div class="d-flex flex-wrap gap-2 mt-4">
+						<a href="{{ path('app_admin_client_edit', {'id': client.id}) }}" class="btn btn-primary">
+							Edit client
+						</a>
+					</div>
+					<div class="border-top pt-4 mt-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+						<div>
+							<h2 class="h6 mb-1">Danger zone</h2>
+							<p class="text-body-secondary small mb-0">
+								Deleting a client cannot be undone.
+							</p>
+						</div>
+						{{ include('admin/client/_delete_form.html.twig') }}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 {% endblock %}

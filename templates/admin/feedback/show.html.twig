@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Feedback details{% endblock %}
+
+{% block body %}
+    {% set ratingClass =
+        feedback.rating >= 4
+            ? 'text-bg-success'
+            : (
+                feedback.rating == 3
+                    ? 'text-bg-warning'
+                    : 'text-bg-danger'
+            )
+    %}
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <div>
+                    <h1 class="h2 mb-1">Feedback details</h1>
+
+                    <p class="text-body-secondary mb-0">
+                        Review the client rating and message.
+                    </p>
+                </div>
+
+                <a
+                    href="{{ path('app_admin_feedback_index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Back to feedbacks
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <h2 class="h4 mb-1">
+                                {{ feedback.client.name }}
+                            </h2>
+
+                            <div class="text-body-secondary">
+                                {{ feedback.client.email }}
+                            </div>
+                        </div>
+
+                        <span class="badge {{ ratingClass }}">
+                            {{ feedback.rating }} / 5
+                        </span>
+                    </div>
+
+                    <div class="border rounded-3 bg-body-tertiary p-4 mb-4 feedback-detail-message">
+                        {{ feedback.message|nl2br }}
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-body-secondary">
+                            Created
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            {{
+                                feedback.createdAt
+                                    ? feedback.createdAt|date('Y-m-d H:i:s')
+                                    : '—'
+                            }}
+                        </dd>
+
+                        <dt class="col-sm-4 text-body-secondary">
+                            Client
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            <a href="{{ path('app_admin_client_show', {'id': feedback.client.id}) }}">
+                                {{ feedback.client.name }}
+                            </a>
+                        </dd>
+                    </dl>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a
+                            href="{{ path('app_admin_feedback_edit', {'id': feedback.id}) }}"
+                            class="btn btn-primary"
+                        >
+                            Edit feedback
+                        </a>
+                    </div>
+
+                    <div class="border-top pt-4 mt-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                        <div>
+                            <h2 class="h6 mb-1">Danger zone</h2>
+
+                            <p class="text-body-secondary small mb-0">
+                                Deleting feedback cannot be undone.
+                            </p>
+                        </div>
+
+                        {{ include('admin/feedback/_delete_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -24,7 +24,7 @@ final class AdminClientCrudTest extends WebTestCase
         $client->request('GET', '/admin/clients/new');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Create new');
+        self::assertSelectorTextContains('h1', 'Create client');
 
         $email = 'functional-' . uniqid() . '@example.com';
 

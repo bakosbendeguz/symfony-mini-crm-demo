@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create feedback{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <div>
+                    <h1 class="h2 mb-1">Create feedback</h1>
+
+                    <p class="text-body-secondary mb-0">
+                        Add a rating and message for a client.
+                    </p>
+                </div>
+
+                <a
+                    href="{{ path('app_admin_feedback_index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Back to feedbacks
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    {{ include('admin/feedback/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
