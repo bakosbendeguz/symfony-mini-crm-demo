@@ -1,0 +1,89 @@
+[33mcommit fc1d90de0fc99ab26896bb34b39e05babf9506c6[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m)[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Thu Jun 18 22:23:06 2026 +0200
+
+    Add feedback CRUD tests
+
+[33mcommit 7caba29ec7dbc9d449cc3767683a53d6770a9950[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Wed Jun 17 21:48:39 2026 +0200
+
+    Add feedback management and unify admin CRUD styling
+
+[33mcommit a7defee6136ccc8271f504a00dcb0d04971ef518[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Wed Jun 17 18:34:41 2026 +0200
+
+    Add styled client details and delete flow
+
+[33mcommit e6553be2a334689d9622f94b4f5dec8d32b9ebe5[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Tue Jun 16 16:52:00 2026 +0200
+
+    Add client edit funtional test
+
+[33mcommit 0589d9f3278d476aa5542c7c864e81e289f5e35a[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Tue Jun 16 15:27:35 2026 +0200
+
+    Polish admin UI and add role-based access tests
+
+[33mcommit 3d9bd46b1d3e3e900f082829f411c4eb5a27fc8f[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Mon Jun 15 21:19:50 2026 +0200
+
+    Add client create functional test
+
+[33mcommit d24b2ecfd68cb5abb09fa110d987b9a7dbbe8ea4[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Sun Jun 14 16:00:54 2026 +0200
+
+    Add basic admin security functional tests
+
+[33mcommit e2be83e135e9fd5d113ec3f2407468e44e8bfc8f[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Sun Jun 14 15:45:59 2026 +0200
+
+    Add client search with parameterized query
+
+[33mcommit 604b73403e8d8cf3f724914e09102db5df043369[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Sun Jun 14 14:54:09 2026 +0200
+
+    Add admin authentication and route protection
+
+[33mcommit d7d803e17bb7520c4429240878cc38630b469a15[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Sat Jun 13 13:38:31 2026 +0200
+
+    Refine Client CRUD form and timestamps
+
+[33mcommit af85f453bf261ca9344fac93847ea693b9ce542a[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Sat Jun 13 12:37:04 2026 +0200
+
+    Refine Client CRUD form and timestamps
+
+[33mcommit d75fb6a040dfdeff629e90d54f3cd8452a14d8d2[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Fri Jun 12 18:08:05 2026 +0200
+
+    Add Client entity and database migration
+
+[33mcommit 4fc73903e74b5967451e0114917c7fbfbb636803[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Tue Jun 9 16:53:19 2026 +0200
+
+    Add admin dashboard page
+
+[33mcommit 8a9a01defb8d53588e5d5389307902e5f761ff29[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Tue Jun 9 16:08:23 2026 +0200
+
+    Add webapp packages
+
+[33mcommit 9747f6acea8e5d3466b4ced5f06abf53dac0a292[m
+Author: bakosbendeguz <bakos.bendeguz@gmail.com>
+Date:   Tue Jun 9 16:01:21 2026 +0200
+
+    Add initial set of files
