@@ -7,20 +7,19 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-final class AdminUserFixture extends Fixture
+final class UserFixtures extends Fixture
 {
     public function __construct(
         private UserPasswordHasherInterface $passwordHasher,
-    ) {
-    }
+    ) {}
 
     public function load(ObjectManager $manager): void
     {
-        $AdminUser = new User();
-        $AdminUser->setEmail('admin@example.com');
-        $AdminUser->setRoles(['ROLE_ADMIN']);
-        $AdminUser->setPassword(
-            $this->passwordHasher->hashPassword($AdminUser, 'admin123')
+        $adminUser = new User();
+        $adminUser->setEmail('admin@example.com');
+        $adminUser->setRoles(['ROLE_ADMIN']);
+        $adminUser->setPassword(
+            $this->passwordHasher->hashPassword($adminUser, 'admin123')
         );
 
         $regularUser = new User();
@@ -30,8 +29,9 @@ final class AdminUserFixture extends Fixture
             $this->passwordHasher->hashPassword($regularUser, 'user123')
         );
 
-        $manager->persist($AdminUser);
+        $manager->persist($adminUser);
         $manager->persist($regularUser);
+
         $manager->flush();
     }
 }

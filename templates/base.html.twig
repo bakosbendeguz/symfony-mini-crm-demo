@@ -1,74 +1,61 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>"> {% block stylesheets %}{% endblock %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+		{% block javascripts %}
+			{% block importmap %}
+				{{ importmap('app') }}
+			{% endblock %}
+		{% endblock %}
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% if app.user %}
-            <nav class="bg-white border-bottom shadow-sm">
-                <div class="app-shell d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
-                    <a
-                        href="{{ path('app_admin_dashboard') }}"
-                        class="text-decoration-none text-dark fw-semibold fs-5"
-                    >
-                        Mini CRM Admin
-                    </a>
+		{% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+		{% if frankenphpHotReload %}
+			<meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
+			<script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+			<script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+		{% endif %}
+	</head>
+	<body>
+		{% if app.user %}
+			<nav class="bg-white border-bottom shadow-sm">
+				<div class="app-shell d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+					<a href="{{ path('app_admin_dashboard') }}" class="text-decoration-none text-dark fw-semibold fs-5">
+						Symfony Mini CRM Admin
+					</a>
 
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <a
-                            href="{{ path('app_admin_dashboard') }}"
-                            class="btn btn-sm btn-outline-secondary"
-                        >
-                            Dashboard
-                        </a>
+					<div class="d-flex flex-wrap align-items-center gap-2">
+						<a href="{{ path('app_admin_dashboard') }}" class="btn btn-sm btn-outline-secondary">
+							Dashboard
+						</a>
 
-                        <a
-                            href="{{ path('app_admin_client_index') }}"
-                            class="btn btn-sm btn-outline-secondary"
-                        >
-                            Clients
-                        </a>
+						<a href="{{ path('app_admin_client_index') }}" class="btn btn-sm btn-outline-secondary">
+							Clients
+						</a>
 
-                        <a
-                            href="{{ path('app_admin_feedback_index') }}"
-                            class="btn btn-sm btn-outline-secondary"
-                        >
-                            Feedbacks
-                        </a>
+						<a href="{{ path('app_admin_feedback_index') }}" class="btn btn-sm btn-outline-secondary">
+							Feedbacks
+						</a>
 
-                        <span class="text-body-secondary small mx-2">
-                            {{ app.user.userIdentifier }}
-                        </span>
+						<span class="text-body-secondary small mx-2">
+							{{ app.user.userIdentifier }}
+						</span>
 
-                        <a
-                            href="{{ logout_path() }}"
-                            class="btn btn-sm btn-outline-danger"
-                        >
-                            Logout
-                        </a>
-                    </div>
-                </div>
-            </nav>
-        {% endif %}
+						<a href="{{ logout_path() }}" class="btn btn-sm btn-outline-danger">
+							Logout
+						</a>
+					</div>
+				</div>
+			</nav>
+		{% endif %}
 
-        <main class="app-shell py-4">
-            {% block body %}{% endblock %}
-        </main>
+		<main class="app-shell py-4"> {% block body %}{% endblock %}
+			</main>
 
-    </body>
-</html>
+		</body>
+	</html>
